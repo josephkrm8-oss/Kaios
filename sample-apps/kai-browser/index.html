@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <title>Kai Browser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="chrome">
+    <div class="title-row">
+      <strong>KAI/WEB</strong>
+      <span id="security" class="security">START</span>
+      <span id="tab-count" class="tab-count">1 TAB</span>
+    </div>
+    <form id="address-form" class="address-row">
+      <input id="address" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+        aria-label="Address or search" placeholder="Address or search">
+      <button type="submit" class="go-button" aria-label="Go">GO</button>
+    </form>
+    <nav class="toolbar" aria-label="Browser controls">
+      <button type="button" data-action="back" aria-label="Back">&#x2190;</button>
+      <button type="button" data-action="forward" aria-label="Forward">&#x2192;</button>
+      <button type="button" data-action="reload" aria-label="Reload">&#x21bb;</button>
+      <button type="button" data-action="home" aria-label="Home">&#x2302;</button>
+      <button type="button" data-action="menu" aria-label="Menu">MENU</button>
+    </nav>
+    <div id="progress" class="progress"></div>
+  </header>
+
+  <main id="viewport">
+    <section id="start-page" class="start-page">
+      <p class="kicker">LIGHTWEIGHT NAVIGATION</p>
+      <h1>The small web,<br>within reach.</h1>
+      <form id="start-search" class="start-search">
+        <input id="start-query" type="search" placeholder="Search the web" aria-label="Search the web">
+        <button type="submit">SEARCH</button>
+      </form>
+      <div class="quick-grid">
+        <button type="button" data-url="https://duckduckgo.com/lite/">SEARCH</button>
+        <button type="button" data-url="https://en.m.wikipedia.org/">WIKIPEDIA</button>
+        <button type="button" data-url="https://m.youtube.com/">YOUTUBE</button>
+        <button type="button" data-url="https://lite.cnn.com/">NEWS</button>
+      </div>
+      <p class="hint"><kbd>*</kbd> address &nbsp; <kbd>#</kbd> reload &nbsp; <kbd>0</kbd> home</p>
+    </section>
+
+    <section id="sheet" class="sheet" hidden>
+      <div class="sheet-head">
+        <h2 id="sheet-title">Menu</h2>
+        <button type="button" data-action="close-sheet">CLOSE</button>
+      </div>
+      <div id="sheet-content" class="sheet-content"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <footer class="softkeys"><span>BACK</span><strong>SELECT</strong><span>MENU</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

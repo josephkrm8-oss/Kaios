@@ -1,0 +1,19 @@
+{
+  "name": "Dune Runner",
+  "description": "An original cinematic action-platformer for KaiOS",
+  "version": "1.0.0",
+  "type": "packaged",
+  "launch_path": "/index.html",
+  "orientation": "portrait-primary",
+  "fullscreen": true,
+  "icons": {
+    "56": "/icon-56.png",
+    "112": "/icon-112.png"
+  },
+  "developer": {
+    "name": "Kai Runtime"
+  },
+  "kai_runtime": {
+    "viewport_profile": "legacy"
+  }
+}

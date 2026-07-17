@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#170d18">
+  <title>Dune Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" width="240" height="320" aria-label="Dune Runner game"></canvas>
+    <div id="touch-controls" aria-hidden="true">
+      <button data-key="left">◀</button>
+      <button data-key="up">▲</button>
+      <button data-key="right">▶</button>
+      <button data-key="down">▼</button>
+      <button class="attack" data-key="attack">SWORD</button>
+      <button class="rewind" data-key="rewind">REWIND</button>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

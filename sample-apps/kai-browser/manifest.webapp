@@ -1,0 +1,22 @@
+{
+  "name": "Kai Browser",
+  "description": "A compact web browser for KaiOS with tabs, bookmarks, history, and keypad controls",
+  "version": "1.0.0",
+  "type": "privileged",
+  "launch_path": "/index.html",
+  "orientation": "portrait-primary",
+  "permissions": {
+    "browser": {
+      "description": "Display web pages in an isolated browser frame"
+    },
+    "systemXHR": {
+      "description": "Load web resources across origins"
+    }
+  },
+  "developer": {
+    "name": "Kai Runtime"
+  },
+  "kai_runtime": {
+    "viewport_profile": "adaptive"
+  }
+}
