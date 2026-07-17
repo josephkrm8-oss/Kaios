@@ -7,6 +7,15 @@
   const networkPending = new Map();
   const nativeFetch = window.fetch.bind(window);
   const NativeXMLHttpRequest = window.XMLHttpRequest;
+  const KAIOS_USER_AGENT = "Mozilla/5.0 (Mobile; KaiOS 3.0; rv:152.0) Gecko/152.0 Firefox/152.0";
+  const KAIOS_APP_VERSION = KAIOS_USER_AGENT.replace(/^Mozilla\//, "");
+
+  function exposeKaiOsUserAgent() {
+    for (const [name, value] of [["userAgent", KAIOS_USER_AGENT], ["appVersion", KAIOS_APP_VERSION]]) {
+      try { Object.defineProperty(navigator, name, { configurable: true, get: () => value }); } catch (_) {}
+    }
+  }
+  exposeKaiOsUserAgent();
 
   function defineEventHandlerProperties(prototype, types) {
     types.forEach(type => {
@@ -906,7 +915,7 @@
   });
 
   const runtime = {
-    version: "0.4.3",
+    version: "0.4.4",
     profile: viewportProfile,
     width: viewportProfile === "legacy" ? legacyViewportWidth : window.innerWidth,
     height: viewportProfile === "legacy" ? legacyViewportHeight : window.innerHeight,
@@ -941,12 +950,21 @@
   Object.defineProperty(window, "KaiRuntime", { value: runtime, enumerable: true });
   Object.defineProperty(navigator, "kaiRuntime", { value: runtime, enumerable: true });
 
-  const storageDb = new Promise((resolve, reject) => {
-    const open = indexedDB.open("kai-device-storage", 1);
-    open.onupgradeneeded = () => open.result.createObjectStore("files", { keyPath: "name" });
-    open.onsuccess = () => resolve(open.result);
-    open.onerror = () => reject(open.error);
-  });
+  let storageDbPromise = null;
+  function openStorageDb() {
+    if (!storageDbPromise) {
+      storageDbPromise = new Promise((resolve, reject) => {
+        const open = indexedDB.open("kai-device-storage", 1);
+        open.onupgradeneeded = () => open.result.createObjectStore("files", { keyPath: "name" });
+        open.onsuccess = () => resolve(open.result);
+        open.onerror = () => {
+          storageDbPromise = null;
+          reject(open.error);
+        };
+      });
+    }
+    return storageDbPromise;
+  }
 
   class CompatibleDOMRequest extends EventTarget {
     constructor() {
@@ -973,7 +991,7 @@
   }
 
   async function withStore(mode, operation) {
-    const db = await storageDb;
+    const db = await openStorageDb();
     return new Promise((resolve, reject) => {
       const transaction = db.transaction("files", mode);
       const request = operation(transaction.objectStore("files"));
@@ -1157,14 +1175,23 @@
     try { window.dispatchEvent(new GamepadEvent("gamepadconnected", { gamepad: virtualGamepad })); } catch (_) {}
   });
 
-  const contactsDb = new Promise((resolve, reject) => {
-    const open = indexedDB.open("kai-contacts", 1);
-    open.onupgradeneeded = () => open.result.createObjectStore("contacts", { keyPath: "id" });
-    open.onsuccess = () => resolve(open.result);
-    open.onerror = () => reject(open.error);
-  });
+  let contactsDbPromise = null;
+  function openContactsDb() {
+    if (!contactsDbPromise) {
+      contactsDbPromise = new Promise((resolve, reject) => {
+        const open = indexedDB.open("kai-contacts", 1);
+        open.onupgradeneeded = () => open.result.createObjectStore("contacts", { keyPath: "id" });
+        open.onsuccess = () => resolve(open.result);
+        open.onerror = () => {
+          contactsDbPromise = null;
+          reject(open.error);
+        };
+      });
+    }
+    return contactsDbPromise;
+  }
   function withContacts(mode, operation) {
-    return contactsDb.then(db => new Promise((resolve, reject) => {
+    return openContactsDb().then(db => new Promise((resolve, reject) => {
       const request = operation(db.transaction("contacts", mode).objectStore("contacts"));
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => reject(request.error);

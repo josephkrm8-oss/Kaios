@@ -5,6 +5,7 @@
   const MAX_RESPONSE_BYTES = 32 * 1024 * 1024;
   const MAX_REDIRECTS = 5;
   const REQUEST_TIMEOUT_MS = 45_000;
+  const KAIOS_USER_AGENT = "Mozilla/5.0 (Mobile; KaiOS 3.0; rv:152.0) Gecko/152.0 Firefox/152.0";
   const installedAppTabs = new Set();
   const blockedAdHosts = [
     "1rx.io", "3lift.com", "adsrvr.org", "adform.net", "alexabyte.site",
@@ -108,6 +109,24 @@
     if (installedAppTabs.has(details.tabId) && isBlockedAdUrl(details.url)) return { cancel: true };
     return {};
   }, { urls: ["<all_urls>"] }, ["blocking"]);
+
+  browser.webRequest.onBeforeSendHeaders.addListener(details => {
+    if (!installedAppTabs.has(details.tabId)) return {};
+    const requestHeaders = Array.isArray(details.requestHeaders) ? details.requestHeaders : [];
+    let replaced = false;
+    for (const header of requestHeaders) {
+      if (String(header.name || "").toLowerCase() !== "user-agent") continue;
+      header.value = KAIOS_USER_AGENT;
+      replaced = true;
+      break;
+    }
+    if (!replaced) requestHeaders.push({ name: "User-Agent", value: KAIOS_USER_AGENT });
+    return { requestHeaders };
+  }, { urls: ["<all_urls>"] }, ["blocking", "requestHeaders"]);
+
+  if (browser.tabs && browser.tabs.onRemoved) {
+    browser.tabs.onRemoved.addListener(tabId => installedAppTabs.delete(tabId));
+  }
 
   function bytesToBase64(bytes) {
     let binary = "";

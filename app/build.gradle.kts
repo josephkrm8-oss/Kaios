@@ -11,8 +11,8 @@ android {
         applicationId = "com.example.kairuntime"
         minSdk = 26
         targetSdk = 35
-        versionCode = 18
-        versionName = "0.4.3"
+        versionCode = 19
+        versionName = "0.4.4"
 
         ndk {
             abiFilters += setOf("armeabi-v7a", "arm64-v8a")

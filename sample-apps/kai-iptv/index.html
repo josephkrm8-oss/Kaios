@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#07110f">
+  <title>Kai IPTV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="signal">K</span><strong>KAI IPTV</strong></div>
+    <span id="clock">--:--</span>
+  </header>
+
+  <main id="setup" class="screen">
+    <section class="hero">
+      <p class="eyebrow">YOUR SIGNAL. YOUR SCREEN.</p>
+      <h1>Connect a playlist</h1>
+      <p>M3U links and Xtream Codes providers are supported.</p>
+    </section>
+
+    <div class="source-tabs" role="tablist">
+      <button class="source-tab selected" data-source="m3u">M3U</button>
+      <button class="source-tab" data-source="xtream">XTREAM</button>
+    </div>
+
+    <form id="m3u-form" class="panel">
+      <label>Playlist URL
+        <input id="m3u-url" type="url" inputmode="url" placeholder="https://provider/list.m3u" autocomplete="url">
+      </label>
+      <div class="or"><span>OR</span></div>
+      <label class="file-button">Choose M3U file
+        <input id="m3u-file" type="file" accept=".m3u,.m3u8,text/plain,audio/x-mpegurl">
+      </label>
+      <button class="primary" type="submit">LOAD PLAYLIST</button>
+    </form>
+
+    <form id="xtream-form" class="panel" hidden>
+      <label>Server URL
+        <input id="xtream-server" type="url" inputmode="url" placeholder="https://provider.example:8080" autocomplete="url">
+      </label>
+      <label>Username
+        <input id="xtream-user" type="text" autocomplete="username" placeholder="Username">
+      </label>
+      <label>Password
+        <input id="xtream-password" type="password" autocomplete="current-password" placeholder="Password">
+      </label>
+      <button class="primary" type="submit">CONNECT</button>
+    </form>
+    <p id="setup-status" class="status" aria-live="polite"></p>
+  </main>
+
+  <main id="library" class="screen" hidden>
+    <section class="library-head">
+      <div>
+        <p id="provider-name" class="eyebrow">PLAYLIST</p>
+        <h1 id="section-title">Live TV</h1>
+      </div>
+      <span id="item-count" class="count">0</span>
+    </section>
+
+    <div class="search-row">
+      <input id="search" type="search" placeholder="Search channels" aria-label="Search">
+      <button id="category-button" class="compact">ALL</button>
+    </div>
+
+    <nav id="media-tabs" class="media-tabs">
+      <button class="selected" data-kind="live">1 LIVE</button>
+      <button data-kind="vod">2 MOVIES</button>
+      <button data-kind="series">3 SERIES</button>
+      <button data-kind="favorites">4 SAVED</button>
+    </nav>
+
+    <section id="content-list" class="content-list" aria-live="polite"></section>
+    <div id="empty" class="empty" hidden>
+      <strong>NO SIGNALS FOUND</strong>
+      <span>Try another category or search.</span>
+    </div>
+  </main>
+
+  <aside id="category-sheet" class="sheet" hidden>
+    <div class="sheet-head"><strong>CATEGORIES</strong><button data-action="close-sheet">CLOSE</button></div>
+    <div id="category-list" class="sheet-list"></div>
+  </aside>
+
+  <section id="player" class="player" hidden>
+    <video id="video" playsinline webkit-playsinline moz-playsinline preload="metadata"></video>
+    <div class="player-shade"></div>
+    <div class="player-head">
+      <span id="player-badge">LIVE</span>
+      <strong id="player-title">Channel</strong>
+    </div>
+    <div id="player-message" class="player-message">Loading stream...</div>
+    <div class="player-controls">
+      <span id="play-state">PLAYING</span>
+      <span id="player-time">LIVE</span>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+  <footer class="softkeys">
+    <button id="soft-left">BACK</button>
+    <span id="soft-center">SELECT</span>
+    <button id="soft-right">OPTIONS</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

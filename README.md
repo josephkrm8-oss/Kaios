@@ -4,7 +4,13 @@ Kai Runtime is an Android compatibility shell for packaged KaiOS/Firefox OS appl
 
 It is not full KaiOS firmware. Certified-only services, carrier APIs, DRM, telephony, Web Push/background execution, and proprietary system components may still require dedicated implementations.
 
-## Version 0.4.3
+## Version 0.4.4
+
+- Keeps the KaiOS compatibility layer out of top-level external pages and nested OAuth/login frames.
+- Preserves generic compatibility injection for direct hosted-app frames embedded by the installed localhost package.
+- Applies the KaiOS User-Agent only while the tab is running the installed app; external top-level navigation uses GeckoView's normal mobile identity.
+- Opens DeviceStorage and Contacts IndexedDB databases only when an app actually calls those APIs.
+- Retains all 0.4.3 legacy landscape, fixed-canvas, and keypad-stage corrections.
 
 - Detects legacy landscape games from manifest orientation and fixed canvas dimensions such as 320 × 240.
 - Reports the detected legacy width and height through the page viewport and `window.screen` compatibility facade.
@@ -62,6 +68,7 @@ Run the JavaScript compatibility and proxy-safety tests with:
 node tools/runtime-smoke-test.mjs
 node tools/network-proxy-smoke-test.mjs
 node tools/legacy-viewport-smoke-test.mjs
+node tools/external-page-isolation-smoke-test.mjs
 ```
 
 ## Package layout
@@ -98,4 +105,4 @@ await navigator.kaiRuntime.showNotification("Title", "Body");
 
 Native calls require both the installed localhost origin and the matching package permission.
 
-See [`documentation/architecture.md`](documentation/architecture.md), [`REVIEW.md`](REVIEW.md), and [`CHANGELOG-0.4.3.md`](CHANGELOG-0.4.3.md).
+See [`documentation/architecture.md`](documentation/architecture.md), [`REVIEW.md`](REVIEW.md), and [`CHANGELOG-0.4.4.md`](CHANGELOG-0.4.4.md).

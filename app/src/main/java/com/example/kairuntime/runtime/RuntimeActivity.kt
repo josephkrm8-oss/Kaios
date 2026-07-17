@@ -186,7 +186,6 @@ class RuntimeActivity : Activity() {
         session = GeckoSession(
             GeckoSessionSettings.Builder()
                 .userAgentMode(GeckoSessionSettings.USER_AGENT_MODE_MOBILE)
-                .userAgentOverride(KAIOS_USER_AGENT)
                 .displayMode(GeckoSessionSettings.DISPLAY_MODE_STANDALONE)
                 .build(),
         )
@@ -1496,7 +1495,7 @@ class RuntimeActivity : Activity() {
         private const val MAX_KEYPAD_SCAN_FILE_BYTES = 2L * 1024 * 1024
         private val KEYPAD_SCAN_EXTENSIONS = setOf("js", "mjs", "html", "htm")
         private val KEYPAD_USAGE_REGEX = Regex(
-            """(?:addEventListener\s*\(\s*["']key(?:down|up|press)|onkey(?:down|up|press)|keyCode|SoftLeft|SoftRight|Arrow(?:Up|Down|Left|Right)|Backspace|EndCall)""",
+            "(?:addEventListener\s*\(\s*[\"']key(?:down|up|press)|onkey(?:down|up|press)|keyCode|SoftLeft|SoftRight|Arrow(?:Up|Down|Left|Right)|Backspace|EndCall)",
             RegexOption.IGNORE_CASE,
         )
         const val EXTRA_APP_ID = "app_id"
@@ -1504,8 +1503,6 @@ class RuntimeActivity : Activity() {
         private const val EXTENSION_ID = "kai-runtime@example.com"
         private const val NATIVE_APP = "kaiRuntime"
         private const val CHANNEL_ID = "kai_apps"
-        private const val KAIOS_USER_AGENT =
-            "Mozilla/5.0 (Mobile; KaiOS 3.0; rv:152.0) Gecko/152.0 Firefox/152.0"
         private const val REQUEST_LOCATION = 201
         private const val REQUEST_NOTIFICATIONS = 202
         private const val REQUEST_GECKO_PERMISSION = 203

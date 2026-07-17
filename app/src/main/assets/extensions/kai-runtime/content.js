@@ -8,8 +8,20 @@
   let runtimeInjected = false;
   const queuedNetworkRequests = [];
   const queuedApiRequests = [];
-  const isInstalledHttpDocument = location.protocol === "http:" && location.hostname === "127.0.0.1";
+
+  function isInstalledAppUrl(value) {
+    try {
+      const parsed = new URL(value);
+      return parsed.protocol === "http:" && parsed.hostname === "127.0.0.1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  const isTopLevelDocument = window.top === window;
+  const isInstalledHttpDocument = isInstalledAppUrl(location.href);
   const isInheritedAboutDocument = location.href === "about:blank" || location.href === "about:srcdoc";
+  const isEmbeddedByInstalledDocument = !isTopLevelDocument && isInstalledAppUrl(document.referrer);
 
   function safePost(message) {
     if (!connected) return;
@@ -104,8 +116,8 @@
       trustedAppOrigin = Boolean(message.trusted);
       queuedNetworkRequests.splice(0).forEach(forwardNetworkRequest);
       queuedApiRequests.splice(0).forEach(forwardApiRequest);
-      if (isInheritedAboutDocument && !runtimeInjected) {
-        injectRuntime(trustedAppOrigin && message.config ? message.config : {});
+      if (isInheritedAboutDocument && !runtimeInjected && trustedAppOrigin) {
+        injectRuntime(message.config || {});
       }
     } else if (message.type === "key") {
       dispatchKeyboard(message);
@@ -215,12 +227,15 @@
     type: "frame-context",
     origin: effectiveOrigin(),
     href: location.href,
-    topLevel: window.top === window
+    topLevel: isTopLevelDocument
   });
 
-  // Local HTML is injected by AppHttpServer before application scripts, which
-  // preserves deterministic package configuration. External documents receive
-  // the unprivileged runtime immediately. Inherited about:blank/srcdoc frames
-  // wait for native origin validation so they can receive the parent config.
-  if (!isInstalledHttpDocument && !isInheritedAboutDocument) injectRuntime({});
+  // Local HTML is injected by AppHttpServer before application scripts. Only a
+  // direct remote child of that local document receives the generic compatibility
+  // layer (for hosted KaiOS apps such as Duo). Top-level external navigation and
+  // nested OAuth/login frames stay untouched. Inherited about:blank/srcdoc frames
+  // wait for native validation and are injected only when their origin is trusted.
+  if (!isInstalledHttpDocument && !isInheritedAboutDocument && isEmbeddedByInstalledDocument) {
+    injectRuntime({});
+  }
 })();

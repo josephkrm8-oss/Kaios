@@ -1,0 +1,23 @@
+{
+  "name": "Kai IPTV",
+  "description": "Keypad-friendly M3U and Xtream IPTV player for KaiOS",
+  "version": "1.0.1",
+  "type": "privileged",
+  "launch_path": "/index.html",
+  "orientation": "portrait-primary",
+  "icons": {
+    "56": "/icon-56.png",
+    "112": "/icon-112.png"
+  },
+  "permissions": {
+    "systemXHR": {
+      "description": "Load IPTV playlists and provider catalogs"
+    }
+  },
+  "developer": {
+    "name": "Kai Runtime"
+  },
+  "kai_runtime": {
+    "viewport_profile": "legacy"
+  }
+}
