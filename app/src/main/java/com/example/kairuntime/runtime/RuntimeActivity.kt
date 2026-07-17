@@ -1495,7 +1495,7 @@ class RuntimeActivity : Activity() {
         private const val MAX_KEYPAD_SCAN_FILE_BYTES = 2L * 1024 * 1024
         private val KEYPAD_SCAN_EXTENSIONS = setOf("js", "mjs", "html", "htm")
         private val KEYPAD_USAGE_REGEX = Regex(
-            "(?:addEventListener\s*\(\s*[\"']key(?:down|up|press)|onkey(?:down|up|press)|keyCode|SoftLeft|SoftRight|Arrow(?:Up|Down|Left|Right)|Backspace|EndCall)",
+            """(?:addEventListener\s*\(\s*["']key(?:down|up|press)|onkey(?:down|up|press)|keyCode|SoftLeft|SoftRight|Arrow(?:Up|Down|Left|Right)|Backspace|EndCall)""",
             RegexOption.IGNORE_CASE,
         )
         const val EXTRA_APP_ID = "app_id"
